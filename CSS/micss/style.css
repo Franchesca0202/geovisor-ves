@@ -1,0 +1,80 @@
+/* ==========================================================
+   STYLE.CSS — Diseño del geovisor ICU Villa El Salvador
+   ----------------------------------------------------------
+   OBJETIVO: Cabecera, panel de control a la izquierda, mapa a
+   la derecha y ficha flotante del punto consultado. Colores de
+   la línea gráfica del proyecto (rojo SENCICO y escala térmica).
+   ========================================================== */
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #222; }
+body { display: flex; flex-direction: column; }
+
+.cabecera { display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 10px 18px; background: #fff; border-bottom: 4px solid #c8102e; }
+.cabecera h1 { margin: 0; font-size: 19px; color: #c8102e; }
+.cabecera p { margin: 2px 0 0; font-size: 12px; color: #555; }
+.autora { font-size: 12px; color: #555; text-align: right; }
+
+.contenedor { flex: 1; display: flex; min-height: 0; }
+.panel { width: 290px; padding: 12px 14px; overflow-y: auto; background: #f7f7f7; border-right: 1px solid #ddd; }
+.panel section { margin-bottom: 14px; }
+.panel h2 { margin: 0 0 6px; font-size: 13px; color: #c8102e; text-transform: uppercase; letter-spacing: .4px; }
+.opciones { display: flex; flex-direction: column; gap: 4px; }
+.opcion, .chk { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+.fila-anio { display: flex; align-items: center; gap: 10px; }
+.fila-anio input { flex: 1; }
+.marcas { display: flex; justify-content: space-between; font-size: 11px; color: #777; margin: 2px 0 6px; }
+.fila { display: flex; gap: 8px; margin-top: 6px; opacity: .45; pointer-events: none; }
+.fila.activa { opacity: 1; pointer-events: auto; }
+.fila label { display: flex; flex-direction: column; font-size: 12px; flex: 1; }
+.fila select { padding: 4px; }
+input[type=range] { width: 100%; accent-color: #c8102e; }
+.nota { font-size: 12px; color: #a15c00; margin: 4px 0 0; }
+.nombre-var { margin: 0 0 4px; font-weight: bold; font-size: 12px; }
+#leyenda img { max-width: 100%; }
+.clase { display: flex; align-items: center; gap: 6px; font-size: 12px; margin: 2px 0; }
+.clase span { width: 18px; height: 12px; border: 1px solid #888; }
+.rampa { height: 14px; border: 1px solid #888; border-radius: 2px; }
+.rampa-etq { display: flex; justify-content: space-between; font-size: 11px; color: #555; margin-top: 2px; }
+/* Píxeles nítidos al acercar (sin difuminar la imagen) */
+.capa-pixel { image-rendering: pixelated; image-rendering: crisp-edges; }
+.ayuda { font-size: 12px; color: #555; border-top: 1px solid #ddd; padding-top: 8px; }
+.ayuda p { margin: 0 0 6px; }
+
+.zona-mapa { flex: 1; position: relative; }
+#map { position: absolute; inset: 0; }
+
+/* Cortina de comparación */
+#cortina { position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; margin-left: -2px;
+  background: #fff; z-index: 800; cursor: ew-resize; box-shadow: 0 0 4px rgba(0,0,0,.5); }
+#cortina .tirador { position: absolute; top: 50%; left: -14px; width: 32px; height: 32px; margin-top: -16px;
+  border-radius: 50%; background: #c8102e; border: 3px solid #fff; }
+#etiquetas-cortina { position: absolute; top: 10px; left: 60px; right: 60px; z-index: 801;
+  display: flex; justify-content: space-between; pointer-events: none; }
+#etiquetas-cortina span { background: rgba(0,0,0,.7); color: #fff; padding: 4px 10px; border-radius: 4px; font-weight: bold; }
+
+/* Ficha del punto */
+#ficha { position: absolute; top: 10px; right: 10px; width: 330px; max-height: calc(100% - 200px); overflow-y: auto;
+  background: #fff; border-radius: 8px; padding: 10px 12px; z-index: 1100; box-shadow: 0 2px 10px rgba(0,0,0,.3); }
+#ficha h3 { margin: 0 0 2px; font-size: 14px; color: #c8102e; }
+#ficha-coord { margin: 0 0 6px; font-size: 12px; color: #555; }
+#cerrar-ficha { position: absolute; top: 4px; right: 8px; border: none; background: none; font-size: 20px; cursor: pointer; }
+#ficha-tabla { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+#ficha-tabla th, #ficha-tabla td { padding: 3px 4px; border-bottom: 1px solid #eee; text-align: left; }
+.fila-10m td { font-style: italic; }
+.punto { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; border: 1px solid #555; vertical-align: middle; }
+
+.pie { display: flex; justify-content: space-between; padding: 4px 14px; font-size: 12px; background: #333; color: #eee; }
+
+/* Celular: panel arriba, mapa abajo */
+@media (max-width: 760px) {
+  .cabecera { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .autora { text-align: left; }
+  .contenedor { flex-direction: column; }
+  .panel { width: auto; max-height: 38vh; border-right: none; border-bottom: 1px solid #ddd; }
+  .zona-mapa { min-height: 55vh; }
+  #ficha { width: calc(100% - 20px); max-height: 60%; }
+  .leaflet-control-minimap { display: none !important; }
+}
